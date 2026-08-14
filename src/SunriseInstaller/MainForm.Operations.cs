@@ -168,6 +168,7 @@ public sealed partial class MainForm
     {
         installPath.Enabled = !isBusy;
         steamUsername.Enabled = !isBusy;
+        languageDropdown.Enabled = !isBusy;
         browseButton.Enabled = !isBusy;
         installButton.Enabled = !isBusy;
         repairButton.Enabled = !isBusy;
