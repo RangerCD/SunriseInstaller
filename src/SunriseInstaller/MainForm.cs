@@ -57,6 +57,10 @@ public sealed partial class MainForm : Form
             UserPreferences preferences = await InstallCoordinator.LoadPreferencesAsync(CancellationToken.None);
             installPath.Text = preferences.InstallDirectory;
             steamUsername.Text = preferences.SteamUsername;
+
+            // Set language dropdown from saved preference
+            languageDropdown.SelectedIndex = preferences.Language == "cn" ? 1 : 0;
+
             await RefreshLocalStatusAsync();
         }
         catch (Exception exception)
@@ -88,10 +92,14 @@ public sealed partial class MainForm : Form
 
     private Task SavePreferencesAsync(CancellationToken cancellationToken)
     {
+        // Map dropdown selection to language code
+        string languageCode = languageDropdown.SelectedIndex == 1 ? "cn" : "en";
+
         UserPreferences preferences = new()
         {
             InstallDirectory = installPath.Text.Trim(),
             SteamUsername = steamUsername.Text.Trim(),
+            Language = languageCode,
         };
         return InstallCoordinator.SavePreferencesAsync(preferences, cancellationToken);
     }
