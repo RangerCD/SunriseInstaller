@@ -13,11 +13,12 @@ public static class AppConstants
     public const long RepairFreeBytes = 5L * 1024 * 1024 * 1024;
     public const long UpdateFreeBytes = 256L * 1024 * 1024;
 
-    public static readonly DepotSpec[] Depots =
-    [
-        new(1085661, 7180122903232116872),
-        new(1085662, 2210332166360342287),
-    ];
+    public static readonly Dictionary<string, DepotSpec[]> Depots = new()
+    {
+        ["common"] = new[] { new DepotSpec(1085661, 7180122903232116872) },
+        ["lang_en"] = new[] { new DepotSpec(1085662, 2210332166360342287) },
+        ["lang_cn"] = new[] { new DepotSpec(1085663, 1234567890123456789) },
+    };
 
     public static string AppDataRoot =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SunriseInstaller");
