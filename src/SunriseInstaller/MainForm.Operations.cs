@@ -26,11 +26,15 @@ public sealed partial class MainForm
             return;
         }
 
+        // Get language code from dropdown
+        string language = languageDropdown.SelectedIndex == 1 ? "cn" : "en";
+
         await RunOperationAsync(
             "Install",
             (progress, cancellationToken) => coordinator.InstallAsync(
                 installPath.Text,
                 steamUsername.Text,
+                language,
                 progress,
                 cancellationToken));
     }
@@ -49,11 +53,15 @@ public sealed partial class MainForm
             return;
         }
 
+        // Get language code from dropdown
+        string language = languageDropdown.SelectedIndex == 1 ? "cn" : "en";
+
         await RunOperationAsync(
             "Repair",
             (progress, cancellationToken) => coordinator.RepairAsync(
                 installPath.Text,
                 steamUsername.Text,
+                language,
                 progress,
                 cancellationToken));
     }
