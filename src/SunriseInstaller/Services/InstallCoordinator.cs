@@ -22,6 +22,7 @@ public sealed class InstallCoordinator : IDisposable
     public async Task InstallAsync(
         string installRoot,
         string steamUsername,
+        string language,
         IProgress<OperationProgress>? progress,
         CancellationToken cancellationToken)
     {
@@ -36,6 +37,7 @@ public sealed class InstallCoordinator : IDisposable
             await PrepareGameFilesAsync(
                 root,
                 steamUsername.Trim(),
+                language,
                 validate: false,
                 progress,
                 cancellationToken);
@@ -59,6 +61,7 @@ public sealed class InstallCoordinator : IDisposable
     public async Task RepairAsync(
         string installRoot,
         string steamUsername,
+        string language,
         IProgress<OperationProgress>? progress,
         CancellationToken cancellationToken)
     {
@@ -77,6 +80,7 @@ public sealed class InstallCoordinator : IDisposable
             await PrepareGameFilesAsync(
                 root,
                 steamUsername.Trim(),
+                language,
                 validate: true,
                 progress,
                 cancellationToken);
@@ -185,6 +189,7 @@ public sealed class InstallCoordinator : IDisposable
     private async Task PrepareGameFilesAsync(
         string installRoot,
         string steamUsername,
+        string language,
         bool validate,
         IProgress<OperationProgress>? progress,
         CancellationToken cancellationToken)
@@ -197,6 +202,7 @@ public sealed class InstallCoordinator : IDisposable
             downloader,
             installRoot,
             steamUsername,
+            language,
             validate,
             MessageProgress(progress),
             cancellationToken);
