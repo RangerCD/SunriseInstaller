@@ -9,6 +9,7 @@ public sealed partial class MainForm : Form
     private readonly InstallCoordinator coordinator;
     private readonly TextBox installPath = new();
     private readonly TextBox steamUsername = new();
+    private readonly ComboBox languageDropdown = new();
     private readonly Label status = new();
     private readonly ProgressBar progressBar = new();
     private readonly RichTextBox activity = new();
