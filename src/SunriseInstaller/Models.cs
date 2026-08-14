@@ -34,6 +34,7 @@ public sealed class UserPreferences
 {
     public string InstallDirectory { get; set; } = string.Empty;
     public string SteamUsername { get; set; } = string.Empty;
+    public string Language { get; set; } = "en";  // Default to English
 }
 
 public enum UpdateStatus
