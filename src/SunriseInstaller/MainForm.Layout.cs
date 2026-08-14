@@ -114,9 +114,19 @@ public sealed partial class MainForm
             Text = "A console opens for password and Steam Guard prompts.",
             AutoSize = true,
             ForeColor = Color.FromArgb(100, 116, 139),
-            Margin = new Padding(0),
+            Margin = new Padding(0, 0, 0, 12),
         };
         panel.Controls.Add(help, 0, 2);
+
+        // Language dropdown
+        panel.Controls.Add(FieldLabel("Language"), 0, 3);
+        languageDropdown.Dock = DockStyle.Top;
+        languageDropdown.Margin = new Padding(0, 5, 0, 0);
+        languageDropdown.DropDownStyle = ComboBoxStyle.DropDownList;
+        languageDropdown.Items.AddRange(new object[] { "English", "Chinese" });
+        languageDropdown.SelectedIndex = 0; // Default to English
+        panel.Controls.Add(languageDropdown, 0, 4);
+
         return panel;
     }
 
