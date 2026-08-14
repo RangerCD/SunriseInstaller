@@ -68,6 +68,7 @@ public sealed class DepotDownloaderService(GitHubClient gitHub, InstallerLog log
         string executable,
         string installRoot,
         string steamUsername,
+        string language,
         bool validate,
         IProgress<string>? status,
         CancellationToken cancellationToken)
@@ -79,9 +80,25 @@ public sealed class DepotDownloaderService(GitHubClient gitHub, InstallerLog log
         Console.WriteLine("Credentials are handled by DepotDownloader in this window.");
         Console.WriteLine();
 
-        for (int index = 0; index < AppConstants.Depots.Length; index++)
+        // Build depot list: common + language-specific
+        List<DepotSpec> depotsToDownload = new();
+
+        if (!AppConstants.Depots.TryGetValue("common", out DepotSpec[]? commonDepots))
         {
-            DepotSpec depot = AppConstants.Depots[index];
+            throw new InstallerException("Common depot configuration is missing.");
+        }
+        depotsToDownload.AddRange(commonDepots);
+
+        string languageKey = $"lang_{language}";
+        if (!AppConstants.Depots.TryGetValue(languageKey, out DepotSpec[]? languageDepots))
+        {
+            throw new InstallerException($"Language depot configuration is missing for: {language}");
+        }
+        depotsToDownload.AddRange(languageDepots);
+
+        for (int index = 0; index < depotsToDownload.Count; index++)
+        {
+            DepotSpec depot = depotsToDownload[index];
             status?.Report($"{(validate ? "Validating" : "Downloading")} depot {depot.DepotId}...");
             int exitCode = await RunAsync(
                 executable,
