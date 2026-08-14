@@ -59,7 +59,8 @@ public sealed partial class MainForm : Form
             steamUsername.Text = preferences.SteamUsername;
 
             // Set language dropdown from saved preference
-            languageDropdown.SelectedIndex = preferences.Language == "cn" ? 1 : 0;
+            int index = languageDropdown.Items.IndexOf(preferences.Language);
+            languageDropdown.SelectedIndex = index >= 0 ? index : 0;
 
             await RefreshLocalStatusAsync();
         }
@@ -92,8 +93,8 @@ public sealed partial class MainForm : Form
 
     private Task SavePreferencesAsync(CancellationToken cancellationToken)
     {
-        // Map dropdown selection to language code
-        string languageCode = languageDropdown.SelectedIndex == 1 ? "cn" : "en";
+        // Get language code directly from dropdown
+        string languageCode = languageDropdown.SelectedItem?.ToString() ?? "en";
 
         UserPreferences preferences = new()
         {

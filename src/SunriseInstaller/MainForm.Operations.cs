@@ -26,8 +26,8 @@ public sealed partial class MainForm
             return;
         }
 
-        // Get language code from dropdown
-        string language = languageDropdown.SelectedIndex == 1 ? "cn" : "en";
+        // Get language code directly from dropdown
+        string language = languageDropdown.SelectedItem?.ToString() ?? "en";
 
         await RunOperationAsync(
             "Install",
@@ -53,8 +53,8 @@ public sealed partial class MainForm
             return;
         }
 
-        // Get language code from dropdown
-        string language = languageDropdown.SelectedIndex == 1 ? "cn" : "en";
+        // Get language code directly from dropdown
+        string language = languageDropdown.SelectedItem?.ToString() ?? "en";
 
         await RunOperationAsync(
             "Repair",

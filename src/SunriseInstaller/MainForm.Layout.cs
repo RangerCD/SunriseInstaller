@@ -123,8 +123,8 @@ public sealed partial class MainForm
         languageDropdown.Dock = DockStyle.Top;
         languageDropdown.Margin = new Padding(0, 5, 0, 0);
         languageDropdown.DropDownStyle = ComboBoxStyle.DropDownList;
-        languageDropdown.Items.AddRange(new object[] { "English", "Chinese" });
-        languageDropdown.SelectedIndex = 0; // Default to English
+        languageDropdown.Items.AddRange(new object[] { "en", "cn" });
+        languageDropdown.SelectedIndex = 0; // Default to "en"
         panel.Controls.Add(languageDropdown, 0, 4);
 
         return panel;
